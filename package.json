@@ -4,8 +4,8 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "node generate-thumbnails.mjs && vite",
-    "build": "node generate-thumbnails.mjs && vite build",
+    "dev": "node generate-thumbnails.mjs && node scripts/generate-instructions.mjs && vite",
+    "build": "node generate-thumbnails.mjs && node scripts/generate-instructions.mjs && vite build && node scripts/create-404.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
