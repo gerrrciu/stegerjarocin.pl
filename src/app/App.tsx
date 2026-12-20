@@ -356,7 +356,7 @@ export default function App() {
                 {SERVICES.map((service, index) => (
                   <div
                     key={index}
-                    className="bg-card border border-border p-8 flex flex-col group hover:border-accent/50 transition-all duration-300"
+                    className="relative isolate bg-card border border-border p-8 flex flex-col group hover:border-accent/50 transition-all duration-300"
                     style={{ borderRadius: "3px" }}
                   >
                     <h3
@@ -378,10 +378,10 @@ export default function App() {
                     </ul>
                     <div className="mt-auto pt-6 flex flex-col gap-3 text-sm">
                       <a href={whatsapp(service.message)} data-source={service.slug} target="_blank" rel="noopener noreferrer"
-                         className="rounded-sm bg-green-700 text-white hover:bg-green-800 px-3 py-3 text-center font-semibold">
+                         className="relative z-10 rounded-sm bg-green-700 text-white hover:bg-green-800 px-3 py-3 text-center font-semibold">
                         Wycena na WhatsApp
                       </a>
-                      <a href={`/${service.slug}/`} className="underline underline-offset-4" aria-label={`Szczegóły usługi – ${service.title}`}>Szczegóły usługi</a>
+                      <a href={`/${service.slug}/`} className="rounded-sm bg-[#d10000] text-white hover:bg-[#ac0000] px-3 py-3 text-center font-semibold after:absolute after:inset-0 after:content-['']" aria-label={`Szczegóły usługi – ${service.title}`}>Szczegóły usługi</a>
                     </div>
                   </div>
                 ))}
