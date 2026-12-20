@@ -16,3 +16,5 @@ Allow: /
 
 User-agent: PerplexityBot
 Allow: /
+
+Sitemap: https://stegerjarocin.pl/sitemap.xml

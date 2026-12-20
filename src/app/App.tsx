@@ -6,6 +6,9 @@ import logoBaner from "@/imports/logo_baner.jpg";
 import { Galeria } from "@/Galeria";
 import { PelnaGaleria } from "@/gallery";
 
+const whatsapp = (message = "Dzień dobry, proszę o wycenę.\nMarka, model i rocznik: \nUsługa: ") =>
+  "https://wa.me/48665183331?text=" + encodeURIComponent(message);
+
 const NAV_LINKS = [
   { label: "O nas", id: "o-nas" },
   { label: "Usługi", id: "uslugi" },
@@ -15,21 +18,29 @@ const NAV_LINKS = [
 
 const SERVICES = [
   {
+    slug: "przyciemnianie-szyb",
+    message: "Dzień dobry, proszę o wycenę przyciemniania szyb.\nMarka, model i rocznik: \nKtóre szyby i czy jest już na nich folia: ",
     title: "Przyciemnianie szyb",
     desc: "Profesjonalne przyciemnianie szyb samochodowych folią o najwyższej jakości. Ochrona przed UV, prywatność i estetyczny wygląd pojazdu.",
     details: ["Folia przeciwsłoneczna", "Ochrona UV do 99%", "Różne stopnie zaciemnienia", "Szyby boczne i tylna"],
   },
   {
+    slug: "zmiana-koloru-auta",
+    message: "Dzień dobry, proszę o wycenę zmiany koloru auta.\nMarka, model i rocznik: \nWybrany kolor, wykończenie i zakres oklejania: ",
     title: "Oklejanie auta — zmiana koloru",
     desc: "Kompleksowa zmiana koloru pojazdu przy użyciu folii winylowej. Matowe, satynowe, połyskujące i specjalne wykończenia.",
     details: ["Folia matowa i błyszcząca", "Satyna i chrom", "Pełna zmiana koloru", "Oklejanie częściowe"],
   },
   {
+    slug: "folia-ppf",
+    message: "Dzień dobry, proszę o wycenę zabezpieczenia lakieru folią PPF.\nMarka, model i rocznik: \nElementy do zabezpieczenia: ",
     title: "Folia PPF — ochrona lakieru",
     desc: "Zabezpieczenie lakieru przezroczystą folią PPF (Paint Protection Film). Niewidoczna ochrona przed kamieniami, zarysowaniami i insektami.",
     details: ["Folia samoregenerująca", "Ochrona przed odpryskami", "Połysk lub mat", "Przód lub całe auto"],
   },
   {
+    slug: "dechroming",
+    message: "Dzień dobry, proszę o wycenę dechromingu.\nMarka, model i rocznik: \nChromowane elementy i oczekiwane wykończenie: ",
     title: "Dechroming",
     desc: "Zmiana wyglądu samochodu poprzez oklejenie chromowanych elementów wysokiej jakości folią. To szybki sposób na uzyskanie nowoczesnego i bardziej sportowego charakteru pojazdu bez trwałych modyfikacji.",
     details: ["Listwy okienne", "Grill i emblematy", "Lusterka i detale", "Folia odporna na warunki atmosferyczne"],
@@ -61,10 +72,9 @@ export default function App() {
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
 
   useEffect(() => {
-    const isAccepted = localStorage.getItem("cookiesAccepted");
-    if (!isAccepted) {
-      setShowCookies(true);
-    }
+    try {
+      setShowCookies(!localStorage.getItem("cookiesAccepted"));
+    } catch { setShowCookies(true); }
     setCurrentYear(new Date().getFullYear().toString());
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll);
@@ -98,9 +108,14 @@ export default function App() {
     setMenuOpen(false);
   };
 
-  const acceptCookies = () => {
-    localStorage.setItem("cookiesAccepted", "true");
+  const chooseAnalytics = (allow: boolean) => {
+    try { localStorage.setItem("cookiesAccepted", String(allow)); } catch {}
     setShowCookies(false);
+    if (allow) window.dispatchEvent(new Event("steger:accept"));
+    else if ((window as any).gtag) {
+      (window as any)["ga-disable-G-MCHPWMP98G"] = true;
+      try { if (localStorage.getItem("cookiesAccepted") === "false") location.reload(); } catch {}
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -130,6 +145,7 @@ export default function App() {
 
       if (result.success) {
         setSubmitStatus("success");
+        window.dispatchEvent(new Event("steger:sent"));
         setFormData({ name: "", phone: "", car: "", service: "", message: "" });
         const checkbox = document.getElementById("rodo-checkbox") as HTMLInputElement;
         if (checkbox) checkbox.checked = false;
@@ -196,13 +212,10 @@ export default function App() {
             </li>
 
             <li>
-              <button
-                onClick={() => scrollTo("kontakt")}
-                className="bg-accent text-accent-foreground px-5 py-2 text-sm tracking-wide hover:opacity-90 transition-opacity"
-                style={{ borderRadius: "2px" }}
-              >
-                Wycena
-              </button>
+              <a href={whatsapp()} data-source="menu" target="_blank" rel="noopener noreferrer"
+                className="bg-green-700 text-white px-5 py-2 text-sm hover:bg-green-800 rounded-sm">
+                Wycena na WhatsApp
+              </a>
             </li>
           </ul>
 
@@ -272,8 +285,7 @@ export default function App() {
                 Nasze wykonanie.
               </h1>
               <p className="text-muted-foreground max-w-lg text-base md:text-lg leading-relaxed mb-10" style={{ fontWeight: 300 }}>
-                Od niemal 20 lat tworzymy wyjątkowy wygląd Twojego samochodu.
-                Przyciemnianie szyb, zmiana koloru, dechroming i ochrona lakieru folią PPF.
+                W Jarocinie przyciemniamy szyby samochodowe, zmieniamy kolor aut folią, wykonujemy dechroming i chronimy lakier folią PPF.
               </p>
               <div className="flex flex-wrap gap-4">
                 <button
@@ -284,13 +296,10 @@ export default function App() {
                   Nasze usługi
                   <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" />
                 </button>
-                <button
-                  onClick={() => scrollTo("kontakt")}
-                  className="inline-flex items-center gap-3 text-foreground border border-foreground/25 hover:border-foreground/60 px-7 py-3.5 text-sm tracking-wide transition-all duration-200 hover:bg-foreground/5"
-                  style={{ borderRadius: "2px" }}
-                >
-                  Bezpłatna wycena
-                </button>
+                <a href={whatsapp()} data-source="hero" target="_blank" rel="noopener noreferrer"
+                  className="order-first inline-flex items-center justify-center bg-green-700 hover:bg-green-800 text-white px-5 py-3.5 text-sm font-semibold rounded-sm">
+                  Bezpłatna wycena na WhatsApp
+                </a>
               </div>
             </div>
           </section>
@@ -347,7 +356,7 @@ export default function App() {
                 {SERVICES.map((service, index) => (
                   <div
                     key={index}
-                    className="bg-card border border-border p-8 group hover:border-accent/50 transition-all duration-300"
+                    className="bg-card border border-border p-8 flex flex-col group hover:border-accent/50 transition-all duration-300"
                     style={{ borderRadius: "3px" }}
                   >
                     <h3
@@ -367,6 +376,13 @@ export default function App() {
                         </li>
                       ))}
                     </ul>
+                    <div className="mt-auto pt-6 flex flex-col gap-3 text-sm">
+                      <a href={whatsapp(service.message)} data-source={service.slug} target="_blank" rel="noopener noreferrer"
+                         className="rounded-sm bg-green-700 text-white hover:bg-green-800 px-3 py-3 text-center font-semibold">
+                        Wycena na WhatsApp
+                      </a>
+                      <a href={`/${service.slug}/`} className="underline underline-offset-4" aria-label={`Szczegóły usługi – ${service.title}`}>Szczegóły usługi</a>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -413,8 +429,7 @@ export default function App() {
                   Zapytaj o bezpłatną wycenę
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-12" style={{ fontWeight: 300 }}>
-                  Chętnie odpowiemy na wszystkie pytania i przygotujemy wycenę dopasowaną
-                  do Twojego pojazdu i oczekiwań. Zadzwoń lub napisz.
+                  Najłatwiej uzyskasz wycenę na WhatsApp. Podaj markę, model i rocznik auta oraz interesującą Cię usługę. Możesz dołączyć zdjęcia.
                 </p>
 
                 <ul className="flex flex-col gap-6">
@@ -435,25 +450,24 @@ export default function App() {
 
                 <div className="mt-10 flex flex-col gap-4">
                   <a
-                    href="tel:+48665183331"
-                    className="inline-flex items-center justify-center gap-3 bg-accent text-accent-foreground px-7 py-3.5 text-sm tracking-wide hover:opacity-90 transition-opacity"
-                    style={{ borderRadius: "2px" }}
-                  >
-                    <Phone size={15} />
-                    Zadzwoń teraz
-                  </a>
-
-                  <a
-                    href="https://wa.me/48665183331?text=Dzień%20dobry.%20Chciałbym%20otrzymać%20wycenę."
+                    href={whatsapp()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-3 bg-green-600 text-white px-7 py-3.5 text-sm tracking-wide hover:bg-green-700 transition-colors"
+                    className="inline-flex items-center justify-center gap-3 bg-green-700 text-white px-7 py-3.5 text-sm tracking-wide hover:bg-green-800 transition-colors"
                     style={{ borderRadius: "2px" }}
                   >
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.455 5.704 1.456h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                     </svg>
                     Napisz na WhatsApp
+                  </a>
+                  <a
+                    href="tel:+48665183331"
+                    className="inline-flex items-center justify-center gap-3 border border-border text-muted-foreground px-7 py-3.5 text-sm tracking-wide hover:opacity-90 transition-opacity"
+                    style={{ borderRadius: "2px" }}
+                  >
+                    <Phone size={15} />
+                    Zadzwoń
                   </a>
                 </div>
               </div>
@@ -615,6 +629,7 @@ export default function App() {
             </a>
           </div>
         </div>
+        <button className="block mx-auto mt-4 text-xs underline" onClick={() => setShowCookies(true)}>Ustawienia statystyk</button>
       </footer>
 
       {/* BANER COOKIES */}
@@ -622,10 +637,11 @@ export default function App() {
         <div className="fixed bottom-0 left-0 right-0 bg-background/95 backdrop-blur border-t border-border z-50 py-4 px-6 transition-all duration-300">
           <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="text-muted-foreground text-xs sm:text-sm text-center sm:text-left max-w-3xl leading-relaxed">
-              Nasza strona korzysta z plików cookies (ciasteczek) w celach statystycznych (Google Analytics) oraz aby zapewnić Ci maksymalną wygodę podczas przeglądania witryny. Możesz samodzielnie zarządzać cookies w ustawieniach swojej przeglądarki.
+              Czy zgadzasz się na statystyki Google Analytics? Mierzymy odwiedziny, kliknięcia WhatsApp i telefonu oraz wysłanie formularza. Decyzję możesz zmienić w stopce.
             </p>
             <button
-              onClick={acceptCookies}
+              onClick={() => chooseAnalytics(false)} className="border border-border px-5 py-2 text-xs flex-shrink-0">Odrzucam</button>
+            <button onClick={() => chooseAnalytics(true)}
               className="bg-accent text-accent-foreground px-5 py-2 text-xs tracking-wide hover:opacity-90 transition-opacity flex-shrink-0"
               style={{ borderRadius: "2px" }}
             >
