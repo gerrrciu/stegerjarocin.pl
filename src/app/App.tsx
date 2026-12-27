@@ -19,28 +19,24 @@ const NAV_LINKS = [
 const SERVICES = [
   {
     slug: "przyciemnianie-szyb",
-    message: "Dzień dobry. Proszę o wycenę przyciemniania szyb.",
     title: "Przyciemnianie szyb",
     desc: "Profesjonalne przyciemnianie szyb samochodowych folią o najwyższej jakości. Ochrona przed UV, prywatność i estetyczny wygląd pojazdu.",
     details: ["Folia przeciwsłoneczna", "Ochrona UV do 99%", "Różne stopnie zaciemnienia", "Szyby boczne i tylna"],
   },
   {
     slug: "zmiana-koloru-auta",
-    message: "Dzień dobry. Proszę o wycenę zmiany koloru auta.",
     title: "Oklejanie auta — zmiana koloru",
     desc: "Kompleksowa zmiana koloru pojazdu przy użyciu folii winylowej. Matowe, satynowe, połyskujące i specjalne wykończenia.",
     details: ["Folia matowa i błyszcząca", "Satyna i chrom", "Pełna zmiana koloru", "Oklejanie częściowe"],
   },
   {
     slug: "folia-ppf",
-    message: "Dzień dobry. Proszę o wycenę zabezpieczenia lakieru folią PPF.",
     title: "Folia PPF — ochrona lakieru",
     desc: "Zabezpieczenie lakieru przezroczystą folią PPF (Paint Protection Film). Niewidoczna ochrona przed kamieniami, zarysowaniami i insektami.",
     details: ["Folia samoregenerująca", "Ochrona przed odpryskami", "Połysk lub mat", "Przód lub całe auto"],
   },
   {
     slug: "dechroming",
-    message: "Dzień dobry. Proszę o wycenę dechromingu.",
     title: "Dechroming",
     desc: "Zmiana wyglądu samochodu poprzez oklejenie chromowanych elementów wysokiej jakości folią. To szybki sposób na uzyskanie nowoczesnego i bardziej sportowego charakteru pojazdu bez trwałych modyfikacji.",
     details: ["Listwy okienne", "Grill i emblematy", "Lusterka i detale", "Folia odporna na warunki atmosferyczne"],
@@ -377,7 +373,7 @@ export default function App() {
                       ))}
                     </ul>
                     <div className="mt-auto pt-6 flex flex-col gap-3 text-sm">
-                      <a href={whatsapp(service.message)} data-source={service.slug} target="_blank" rel="noopener noreferrer"
+                      <a href={`/${service.slug}/#wycena`} data-source={service.slug}
                          className="relative z-10 rounded-sm bg-green-700 text-white hover:bg-green-800 px-3 py-3 text-center font-semibold">
                         Wycena na WhatsApp
                       </a>
