@@ -6,7 +6,7 @@ import logoBaner from "@/imports/logo_baner.jpg";
 import { Galeria } from "@/Galeria";
 import { PelnaGaleria } from "@/gallery";
 
-const whatsapp = (message = "Dzień dobry, proszę o wycenę.\nMarka, model i rocznik: \nUsługa: ") =>
+const whatsapp = (message = "Dzień dobry. Proszę o wycenę.") =>
   "https://wa.me/48665183331?text=" + encodeURIComponent(message);
 
 const NAV_LINKS = [
@@ -19,28 +19,28 @@ const NAV_LINKS = [
 const SERVICES = [
   {
     slug: "przyciemnianie-szyb",
-    message: "Dzień dobry, proszę o wycenę przyciemniania szyb.\nMarka, model i rocznik: \nKtóre szyby i czy jest już na nich folia: ",
+    message: "Dzień dobry. Proszę o wycenę przyciemniania szyb.",
     title: "Przyciemnianie szyb",
     desc: "Profesjonalne przyciemnianie szyb samochodowych folią o najwyższej jakości. Ochrona przed UV, prywatność i estetyczny wygląd pojazdu.",
     details: ["Folia przeciwsłoneczna", "Ochrona UV do 99%", "Różne stopnie zaciemnienia", "Szyby boczne i tylna"],
   },
   {
     slug: "zmiana-koloru-auta",
-    message: "Dzień dobry, proszę o wycenę zmiany koloru auta.\nMarka, model i rocznik: \nWybrany kolor, wykończenie i zakres oklejania: ",
+    message: "Dzień dobry. Proszę o wycenę zmiany koloru auta.",
     title: "Oklejanie auta — zmiana koloru",
     desc: "Kompleksowa zmiana koloru pojazdu przy użyciu folii winylowej. Matowe, satynowe, połyskujące i specjalne wykończenia.",
     details: ["Folia matowa i błyszcząca", "Satyna i chrom", "Pełna zmiana koloru", "Oklejanie częściowe"],
   },
   {
     slug: "folia-ppf",
-    message: "Dzień dobry, proszę o wycenę zabezpieczenia lakieru folią PPF.\nMarka, model i rocznik: \nElementy do zabezpieczenia: ",
+    message: "Dzień dobry. Proszę o wycenę zabezpieczenia lakieru folią PPF.",
     title: "Folia PPF — ochrona lakieru",
     desc: "Zabezpieczenie lakieru przezroczystą folią PPF (Paint Protection Film). Niewidoczna ochrona przed kamieniami, zarysowaniami i insektami.",
     details: ["Folia samoregenerująca", "Ochrona przed odpryskami", "Połysk lub mat", "Przód lub całe auto"],
   },
   {
     slug: "dechroming",
-    message: "Dzień dobry, proszę o wycenę dechromingu.\nMarka, model i rocznik: \nChromowane elementy i oczekiwane wykończenie: ",
+    message: "Dzień dobry. Proszę o wycenę dechromingu.",
     title: "Dechroming",
     desc: "Zmiana wyglądu samochodu poprzez oklejenie chromowanych elementów wysokiej jakości folią. To szybki sposób na uzyskanie nowoczesnego i bardziej sportowego charakteru pojazdu bez trwałych modyfikacji.",
     details: ["Listwy okienne", "Grill i emblematy", "Lusterka i detale", "Folia odporna na warunki atmosferyczne"],

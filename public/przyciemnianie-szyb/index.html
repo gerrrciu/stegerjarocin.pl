@@ -9,17 +9,32 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <script defer src="/contact-events.js"></script>
-    <link rel="stylesheet" href="/uslugi.css?v=2"><link rel="icon" href="/favicon.svg">
+    <script defer src="/whatsapp-quote.js"></script>
+    <link rel="stylesheet" href="/uslugi.css?v=3"><link rel="icon" href="/favicon.svg">
 </head><body>
 <header><a href="/" aria-label="STEGER – strona główna"><img src="/steger-logo.png" width="998" height="169" alt="STEGER"></a><a href="/#galeria">Zobacz realizacje</a></header>
 <main><small>JAROCIN · WROCŁAWSKA 79B</small>
 <h1>Przyciemnianie szyb</h1>
 <p>Przyciemniamy szyby samochodowe w Jarocinie. Dobieramy folię do wyglądu auta i tego, ile prywatności chcesz uzyskać z tyłu kabiny.</p>
-<a class="wa" data-source="przyciemnianie-szyb" href="https://wa.me/48665183331?text=Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99%20przyciemniania%20szyb.%0AMarka%2C%20model%20i%20rocznik%3A%20%0AKt%C3%B3re%20szyby%20i%20czy%20jest%20ju%C5%BC%20na%20nich%20folia%3A%20" target="_blank" rel="noopener noreferrer">Bezpłatna wycena na WhatsApp</a>
+<div class="quote-card" id="wycena">
+  <div id="quote-fields" hidden>
+    <h2>Zapytaj o wycenę</h2>
+    <p class="quote-note">Uzupełnij wybrane pola, jeśli chcesz. Wszystkie są opcjonalne.</p>
+    <div class="quote-grid">
+      <label><span id="quote-label-1">Marka</span><input aria-labelledby="quote-label-1" type="text" data-quote-label="Marka" placeholder="np. Volkswagen" maxlength="50" autocomplete="off"></label>
+      <label><span id="quote-label-2">Model</span><input aria-labelledby="quote-label-2" type="text" data-quote-label="Model" placeholder="np. Golf" maxlength="60" autocomplete="off"></label>
+      <label><span id="quote-label-3">Rocznik</span><input aria-labelledby="quote-label-3" type="text" data-quote-label="Rocznik" placeholder="np. 2020" maxlength="4" autocomplete="off" inputmode="numeric"></label>
+      <label class="quote-wide"><span id="quote-label-4">Szyby do przyciemnienia</span><input aria-labelledby="quote-label-4" type="text" data-quote-label="Szyby do przyciemnienia" placeholder="np. wszystkie tylne" maxlength="180" autocomplete="off"></label>
+      <label><span id="quote-label-5">Folia aktualnie na szybach</span><select aria-labelledby="quote-label-5" data-quote-label="Folia aktualnie na szybach"><option value="">Wybierz (opcjonalnie)</option><option>Tak</option><option>Nie</option><option>Nie wiem</option></select></label>
+    </div>
+    <p class="quote-note">W WhatsApp możesz jeszcze zmienić wiadomość i dołączyć zdjęcia.</p>
+  </div>
+  <a class="wa" data-quote-link data-source="przyciemnianie-szyb" href="https://wa.me/48665183331?text=Dzie%C5%84%20dobry.%20Prosz%C4%99%20o%20wycen%C4%99%20przyciemniania%20szyb." target="_blank" rel="noopener noreferrer">Bezpłatna wycena na WhatsApp</a>
+</div>
 <section><h2>Które szyby chcesz przyciemnić?</h2><p>W hatchbacku, kombi i SUV-ie za tylnymi drzwiami mogą być dodatkowe małe szyby. Zdjęcie boku samochodu pomoże nam policzyć wszystkie elementy i wycenić komplet razem z tylną szybą.</p></section>
 <section><h2>Co wpływa na koszt przyciemniania?</h2><p>Znaczenie mają liczba i kształt szyb, rodzaj folii oraz ewentualne usunięcie starej warstwy. Jeśli folia się odkleja lub ma pęcherze, dołącz zbliżenie.</p></section>
 <section><h2>Jak wybrać stopień przyciemnienia?</h2><p>Napisz, czy zależy Ci głównie na prywatności, ograniczeniu słońca czy dopasowaniu do fabrycznie przyciemnionego szkła. Możesz wysłać przykład z naszej galerii.</p></section>
-<a class="wa" data-source="przyciemnianie-szyb" href="https://wa.me/48665183331?text=Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99%20przyciemniania%20szyb.%0AMarka%2C%20model%20i%20rocznik%3A%20%0AKt%C3%B3re%20szyby%20i%20czy%20jest%20ju%C5%BC%20na%20nich%20folia%3A%20" target="_blank" rel="noopener noreferrer">Napisz na WhatsApp</a>
+<a class="wa" data-quote-link data-source="przyciemnianie-szyb" href="https://wa.me/48665183331?text=Dzie%C5%84%20dobry.%20Prosz%C4%99%20o%20wycen%C4%99%20przyciemniania%20szyb." target="_blank" rel="noopener noreferrer">Napisz na WhatsApp</a>
 <nav aria-label="Pozostałe usługi"><a href="/zmiana-koloru-auta/">Zmiana koloru auta folią</a>
 <a href="/folia-ppf/">Ochrona lakieru folią PPF</a>
 <a href="/dechroming/">Dechroming samochodu</a></nav></main>

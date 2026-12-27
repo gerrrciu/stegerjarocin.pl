@@ -9,17 +9,32 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <script defer src="/contact-events.js"></script>
-    <link rel="stylesheet" href="/uslugi.css?v=2"><link rel="icon" href="/favicon.svg">
+    <script defer src="/whatsapp-quote.js"></script>
+    <link rel="stylesheet" href="/uslugi.css?v=3"><link rel="icon" href="/favicon.svg">
 </head><body>
 <header><a href="/" aria-label="STEGER – strona główna"><img src="/steger-logo.png" width="998" height="169" alt="STEGER"></a><a href="/#galeria">Zobacz realizacje</a></header>
 <main><small>JAROCIN · WROCŁAWSKA 79B</small>
 <h1>Dechroming samochodu</h1>
 <p>Oklejamy chromowane detale w Jarocinie. Czarne listwy, obramowania i akcenty pozwalają zmienić wygląd auta bez zmiany koloru całej karoserii.</p>
-<a class="wa" data-source="dechroming" href="https://wa.me/48665183331?text=Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99%20dechromingu.%0AMarka%2C%20model%20i%20rocznik%3A%20%0AChromowane%20elementy%20i%20oczekiwane%20wyko%C5%84czenie%3A%20" target="_blank" rel="noopener noreferrer">Bezpłatna wycena na WhatsApp</a>
+<div class="quote-card" id="wycena">
+  <div id="quote-fields" hidden>
+    <h2>Zapytaj o wycenę</h2>
+    <p class="quote-note">Uzupełnij wybrane pola, jeśli chcesz. Wszystkie są opcjonalne.</p>
+    <div class="quote-grid">
+      <label><span id="quote-label-1">Marka</span><input aria-labelledby="quote-label-1" type="text" data-quote-label="Marka" placeholder="np. Volkswagen" maxlength="50" autocomplete="off"></label>
+      <label><span id="quote-label-2">Model</span><input aria-labelledby="quote-label-2" type="text" data-quote-label="Model" placeholder="np. Golf" maxlength="60" autocomplete="off"></label>
+      <label><span id="quote-label-3">Rocznik</span><input aria-labelledby="quote-label-3" type="text" data-quote-label="Rocznik" placeholder="np. 2020" maxlength="4" autocomplete="off" inputmode="numeric"></label>
+      <label class="quote-wide"><span id="quote-label-4">Elementy do oklejenia</span><input aria-labelledby="quote-label-4" type="text" data-quote-label="Elementy do oklejenia" placeholder="np. listwy wokół szyb" maxlength="180" autocomplete="off"></label>
+      <label><span id="quote-label-5">Wykończenie</span><select aria-labelledby="quote-label-5" data-quote-label="Wykończenie"><option value="">Wybierz (opcjonalnie)</option><option>Połysk</option><option>Mat</option><option>Satyna</option><option>Inne</option></select></label>
+    </div>
+    <p class="quote-note">W WhatsApp możesz jeszcze zmienić wiadomość i dołączyć zdjęcia.</p>
+  </div>
+  <a class="wa" data-quote-link data-source="dechroming" href="https://wa.me/48665183331?text=Dzie%C5%84%20dobry.%20Prosz%C4%99%20o%20wycen%C4%99%20dechromingu." target="_blank" rel="noopener noreferrer">Bezpłatna wycena na WhatsApp</a>
+</div>
 <section><h2>Co można okleić?</h2><p>Najczęściej chodzi o listwy wokół szyb, obramowanie grilla i detale nadwozia. Przy elementach o złożonym kształcie najpierw oceniamy na zdjęciu możliwość oklejenia.</p></section>
 <section><h2>Połysk czy mat?</h2><p>Porównaj wykończenie słupków, lusterek i innych czarnych elementów samochodu. Prześlij zdjęcie w świetle dziennym, jeśli zależy Ci na dopasowaniu folii do tych detali.</p></section>
 <section><h2>Jak uzyskać wycenę?</h2><p>Zaznacz na zdjęciu elementy do oklejenia i napisz, czy chodzi o obie strony auta. Cena zależy od liczby detali i stopnia skomplikowania ich kształtu.</p></section>
-<a class="wa" data-source="dechroming" href="https://wa.me/48665183331?text=Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99%20dechromingu.%0AMarka%2C%20model%20i%20rocznik%3A%20%0AChromowane%20elementy%20i%20oczekiwane%20wyko%C5%84czenie%3A%20" target="_blank" rel="noopener noreferrer">Napisz na WhatsApp</a>
+<a class="wa" data-quote-link data-source="dechroming" href="https://wa.me/48665183331?text=Dzie%C5%84%20dobry.%20Prosz%C4%99%20o%20wycen%C4%99%20dechromingu." target="_blank" rel="noopener noreferrer">Napisz na WhatsApp</a>
 <nav aria-label="Pozostałe usługi"><a href="/przyciemnianie-szyb/">Przyciemnianie szyb samochodowych</a>
 <a href="/zmiana-koloru-auta/">Zmiana koloru auta folią</a>
 <a href="/folia-ppf/">Ochrona lakieru folią PPF</a></nav></main>
