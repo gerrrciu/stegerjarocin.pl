@@ -7,7 +7,9 @@ interface ZdjecieZOpisem {
   title?: string;
 }
 
-export function PelnaGaleria() {
+import type { Translate } from "./language";
+
+export function PelnaGaleria({ t }: { t: Translate }) {
   const [images, setImages] = useState<ZdjecieZOpisem[]>([]);
   // 🔢 Zmieniamy stan ze stringu na INDEX, aby łatwo przełączać zdjęcia (poprzednie / następne)
   const [currentImageIndex, setCurrentImageIndex] = useState<number | null>(null);
@@ -199,11 +201,11 @@ export function PelnaGaleria() {
             color: "#ffffff"
           }}
         >
-          Nasze Realizacje
+          {t("Nasze Realizacje")}
         </h1>
         <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto leading-relaxed" style={{ fontWeight: 300 }}>
-          <span className="md:hidden">Przesuń palcem w bok, aby zmienić zdjęcie. Rozsuń dwa palce, aby przybliżyć.</span>
-          <span className="hidden md:inline">Kliknij na zdjęcie, aby je powiększyć. Użyj strzałek do nawigacji.</span>
+          <span className="md:hidden">{t("Przesuń palcem w bok, aby zmienić zdjęcie. Rozsuń dwa palce, aby przybliżyć.")}</span>
+          <span className="hidden md:inline">{t("Kliknij na zdjęcie, aby je powiększyć. Użyj strzałek do nawigacji.")}</span>
         </p>
       </header>
 
@@ -215,10 +217,10 @@ export function PelnaGaleria() {
             onClick={() => openLightbox(index)}
             style={{ userSelect: 'none', WebkitUserSelect: 'none' }}
           >
-            <img src={thumbUrl} alt={title || `Realizacja ${index + 1}`} loading="lazy" style={{ pointerEvents: 'none' }} />
+            <img src={thumbUrl} alt={title || `${t("Realizacja")} ${index + 1}`} loading="lazy" style={{ pointerEvents: 'none' }} />
             <div className="gallery-item-overlay" style={{ display: 'flex', flexDirection: 'column', gap: '6px', padding: '15px', textAlign: 'center' }}>
               {title && <span className="gallery-item-title" style={{ fontWeight: 600, fontSize: '13px', color: '#fff' }}>{title}</span>}
-              <span style={{ fontSize: '12px', opacity: title ? 0.8 : 1 }}>Powiększ 🔍</span>
+              <span style={{ fontSize: '12px', opacity: title ? 0.8 : 1 }}>{t("Powiększ")} 🔍</span>
             </div>
           </div>
         ))}
@@ -254,7 +256,7 @@ export function PelnaGaleria() {
           >
             <img 
               src={images[currentImageIndex].fullUrl} 
-              alt={images[currentImageIndex].title || "Powiększona realizacja"} 
+              alt={images[currentImageIndex].title || t("Powiększona realizacja")} 
               onClick={(e) => e.stopPropagation()} // 👈 KLUCZOWE: kliknięcie W ZDJĘCIE nie zamyka galerii, ale kliknięcie obok już tak!
               style={{ 
                 // Dodajemy swipeDeltaX do transformacji, dzięki czemu zdjęcie przesuwa się na żywo pod palcem podczas swipowania
