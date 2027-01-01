@@ -9,6 +9,21 @@ import { PelnaGaleria } from "@/gallery";
 const whatsapp = (message = "Dzień dobry. Proszę o wycenę.") =>
   "https://wa.me/48665183331?text=" + encodeURIComponent(message);
 
+function Steger3DLink() {
+  return (
+    <li className="border-t border-border pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
+      <a href="https://3dsteger.pl/" target="_blank" rel="noopener noreferrer"
+        className="flex flex-col whitespace-nowrap text-sm font-bold text-white transition-colors hover:text-red-500 focus-visible:text-red-500">
+        <span>3D STEGER <span aria-hidden="true">↗</span></span>
+        <span className="text-xs font-normal text-gray-300">
+          Nasza druga miłość <span aria-hidden="true" className="text-red-500">♥</span>
+        </span>
+        <span className="sr-only">(nowa karta)</span>
+      </a>
+    </li>
+  );
+}
+
 const NAV_LINKS = [
   { label: "O nas", id: "o-nas" },
   { label: "Usługi", id: "uslugi" },
@@ -181,7 +196,7 @@ export default function App() {
             />
           </button>
 
-          <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-5 xl:gap-8">
             {NAV_LINKS.map(({ label, id }) => (
               <li key={id}>
                 <button
@@ -213,14 +228,15 @@ export default function App() {
                 Wycena na WhatsApp
               </a>
             </li>
+            <Steger3DLink />
           </ul>
 
-          <button className="md:hidden text-foreground p-1" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
+          <button className="lg:hidden text-foreground p-1" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
 
-        <div className={`md:hidden overflow-hidden transition-all duration-300 bg-background border-b border-border ${menuOpen ? "max-h-72" : "max-h-0"}`}>
+        <div className={`lg:hidden overflow-y-auto transition-all duration-300 bg-background border-b border-border ${menuOpen ? "max-h-[calc(100dvh-4rem)]" : "max-h-0 invisible"}`}>
           <ul className="px-6 py-4 flex flex-col gap-4">
             {NAV_LINKS.map(({ label, id }) => (
               <li key={id}>
@@ -247,6 +263,7 @@ export default function App() {
                 Galeria
               </button>
             </li>
+            <Steger3DLink />
           </ul>
         </div>
       </nav>
