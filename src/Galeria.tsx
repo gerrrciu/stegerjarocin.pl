@@ -1,7 +1,9 @@
 import { useEffect, useState, useRef } from 'react';
 import './Galeria.css';
 
-export function Galeria() {
+import type { Translate } from "./language";
+
+export function Galeria({ t }: { t: Translate }) {
   const [images, setImages] = useState<string[]>([]);
   const sliderRef = useRef<HTMLDivElement>(null);
   const isInitialPassed = useRef(false);
@@ -227,7 +229,7 @@ export function Galeria() {
       >
         {loopedImages.map((url, index) => (
           <div key={index} className="galeria-item">
-            <img src={url} alt={`Realizacja ${index + 1}`} draggable="false" />
+            <img src={url} alt={`${t("Realizacja")} ${index + 1}`} draggable="false" />
           </div>
         ))}
       </div>
