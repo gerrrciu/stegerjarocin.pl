@@ -34,7 +34,7 @@ export default function App() {
   const whatsapp = () => "https://wa.me/48665183331?text=" + encodeURIComponent(t("Dzień dobry. Proszę o wycenę."));
   const note = lang !== "pl" && (
     <small className="block text-center text-xs text-gray-200 mt-1">
-      {lang === "es" ? "Puedes escribirnos en tu idioma." : "Feel free to write to us in your own language."}
+      {lang === "uk" ? "Можете писати нам рідною мовою." : lang === "es" ? "Puedes escribirnos en tu idioma." : "Feel free to write to us in your own language."}
     </small>
   );
 
@@ -195,7 +195,7 @@ export default function App() {
             : "bg-[#000000]"
         }`}
       >
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between bg-[#000000]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between bg-[#000000]">
           <button 
             onClick={() => { 
               window.location.hash = ''; 
@@ -206,11 +206,11 @@ export default function App() {
             <ImageWithFallback
               src={image_steger_logo_bia_e_bez_podpisu}
               alt={t("Steger — oklejanie i przyciemnianie szyb")}
-              className="h-auto w-[38vw] max-w-[190px] object-contain rounded-[2px] mx-[0px] mt-[7px] mb-[1px]"
+              className="h-auto w-[32vw] sm:w-[38vw] max-w-[190px] object-contain rounded-[2px] mx-[0px] mt-[7px] mb-[1px]"
             />
           </button>
 
-          <ul className="hidden xl:flex items-center gap-5">
+          <ul className="hidden xl:flex items-center gap-3">
             {NAV_LINKS.map(({ label, id }) => (
               <li key={id}>
                 <button
@@ -247,11 +247,11 @@ export default function App() {
           </ul>
 
           <div role="group" aria-label={t("Język")} className="flex items-center">
-            {(["pl", "en", "es"] as const).map(code => (
+            {(["pl", "en", "es", "uk"] as const).map(code => (
               <button key={code} type="button" lang={code} aria-pressed={lang === code}
                 onClick={() => setLang(code)}
                 className={`text-xs font-bold uppercase w-8 h-9 ${lang === code ? "bg-[#d10000] text-white" : "text-gray-300 hover:text-white"}`}>
-                {code}
+                {code === "uk" ? "UA" : code}
               </button>
             ))}
           </div>
